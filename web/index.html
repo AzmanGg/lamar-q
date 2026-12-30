@@ -354,6 +354,19 @@
             html2pdf().from(element).set(opt).save();
         }
 
+        function unduhSuratPDF() {
+            const element = document.getElementById('surat-render-area');
+            const nama = suratDataForm.nama || 'Pelamar';
+            const opt = {
+                margin: 10,
+                filename: `Surat_Lamaran_${nama.replace(/[^a-zA-Z0-9]/g, '_')}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+            html2pdf().from(element).set(opt).save();
+        }
+
         // Materi Data
         const daftarMateri = [
             { judul: "Tempat dan Tanggal", fungsi: "Menunjukkan tempat dan waktu surat dibuat. Letaknya di sebelah kanan atas surat.", kaidah: ["Nama kota diikuti tanda koma, lalu tanggal.", "Nama kota dan nama bulan diawali huruf kapital. Bulan ditulis lengkap tanpa disingkat.", "Tidak diakhiri tanda titik."], contoh: "Pekanbaru, 12 Desember 2026" },
