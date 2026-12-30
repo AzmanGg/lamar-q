@@ -9,14 +9,19 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&display=swap');
         body { font-family: 'Plus Jakarta Sans', sans-serif; }
-        .font-serif-surat { font-family: 'Merriweather', serif; }
+        .font-serif-surat { font-family: 'Merriweather', 'Times New Roman', serif; }
+        @media print {
+            body * { visibility: hidden; }
+            #surat-render-area, #surat-render-area * { visibility: visible; }
+            #surat-render-area { position: absolute; left: 0; top: 0; width: 100%; }
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col selection:bg-blue-600 selection:text-white">
 
     <!-- Top Notification Bar -->
     <div class="bg-gradient-to-r from-blue-700 via-indigo-700 to-purple-700 text-white text-xs font-semibold py-2 px-4 text-center">
-        ✨ Edisi Terbaru • Fitur "Buat Surat Lamaran" & "Buat CV-ku" Telah Dioptimalkan
+        ✨ Edisi Terbaru • Generator PDF Surat Lamaran Dioptimalkan (Anti-Kosong)
     </div>
 
     <!-- Header / Navbar -->
@@ -348,7 +353,7 @@
                 margin: 10,
                 filename: `CV_${nama.replace(/[^a-zA-Z0-9]/g, '_')}.pdf`,
                 image: { type: 'jpeg', quality: 0.98 },
-                html2canvas: { scale: 2 },
+                html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
                 jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
             };
             html2pdf().from(element).set(opt).save();
@@ -356,15 +361,22 @@
 
         function unduhSuratPDF() {
             const element = document.getElementById('surat-render-area');
+            if (!element) {
+                alert("Pratinjau surat belum dimuat. Pastikan Anda berada di langkah terakhir (Pratinjau).");
+                return;
+            }
             const nama = suratDataForm.nama || 'Pelamar';
             const opt = {
                 margin: 10,
                 filename: `Surat_Lamaran_${nama.replace(/[^a-zA-Z0-9]/g, '_')}.pdf`,
                 image: { type: 'jpeg', quality: 0.98 },
-                html2canvas: { scale: 2 },
+                html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
                 jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
             };
-            html2pdf().from(element).set(opt).save();
+            html2pdf().from(element).set(opt).save().catch(err => {
+                console.error(err);
+                window.print();
+            });
         }
 
         // Materi Data
@@ -571,7 +583,7 @@
             if (!step.preview) {
                 // Check required fields
                 for (let f of step.fields) {
-                    if (f.required && (!suratDataForm[f.key] || suratDataForm[f.key].trim() === "")) {
+                    if (f.required && (!suratDataForm[f.key] || suratDataForm.key.trim() === "")) {
                         const errorMsg = document.getElementById('form-error-msg');
                         if (errorMsg) errorMsg.classList.remove('hidden');
                         const el = document.getElementById(`field-${f.key}`);
