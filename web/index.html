@@ -12,7 +12,7 @@
 
         @page {
             size: A4 portrait;
-            margin: 15mm;
+            margin: 10mm;
         }
 
         @media print {
@@ -22,12 +22,15 @@
                 position: absolute;
                 left: 0;
                 top: 0;
-                width: 100%;
-                margin: 0;
-                padding: 0;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 10mm !important;
+                font-size: 12.5px !important;
+                line-height: 1.45 !important;
                 background: white;
                 box-shadow: none !important;
                 border: none !important;
+                page-break-inside: avoid !important;
             }
             .no-print { display: none !important; }
         }
@@ -37,7 +40,7 @@
 
     <!-- Top Notification Bar -->
     <div class="no-print bg-gradient-to-r from-blue-700 via-indigo-700 to-purple-700 text-white text-xs font-semibold py-2 px-4 text-center">
-        ✨ Lamar-Q Enterprise Edition • Cetak PDF Bersih Tanpa Watermark / Header Browser
+        ✨ Lamar-Q Enterprise Edition • Surat Lamaran Dijamin Pas 1 Halaman & Tanpa Watermark
     </div>
 
     <!-- Header / Navbar -->
@@ -95,7 +98,7 @@
                         Buat Surat Lamaran Kerja Baku & CV Profesional Instan.
                     </h1>
                     <p class="text-blue-100 text-base sm:text-lg leading-relaxed mb-8">
-                        Susun surat lamaran kerja resmi sesuai EYD dan CV ATS-friendly dengan mudah, cepat, dan siap cetak PDF bersih.
+                        Susun surat lamaran kerja resmi sesuai EYD dan CV ATS-friendly dengan mudah, cepat, dan siap cetak PDF 1 halaman.
                     </p>
                     <div class="flex flex-wrap gap-4">
                         <button onclick="pindahTab('buat')" class="bg-amber-400 hover:bg-amber-500 text-slate-900 font-extrabold px-7 py-3.5 rounded-2xl shadow-xl transition transform hover:-translate-y-1">
@@ -134,7 +137,7 @@
                         <h3 class="font-extrabold text-slate-900 text-base mb-1">Contoh Surat</h3>
                         <p class="text-xs text-slate-500 leading-relaxed">Contoh surat dengan penanda warna.</p>
                     </div>
-                    <div onclick="pindahTab('kuis')" class="group bg-white hover:bg-emerald-50/50 border border-emerald-200 hover:border-emerald-300 p-6 rounded-3xl cursor-pointer shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                    <div onclick="pindahTab('kuis')" class="group bg-white hover:bg-emerald-50/50 border border-slate-200 hover:border-emerald-300 p-6 rounded-3xl cursor-pointer shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
                         <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition">📝</div>
                         <h3 class="font-extrabold text-slate-900 text-base mb-1">Kuis Keren</h3>
                         <p class="text-xs text-slate-500 leading-relaxed">Uji pemahaman kaidah penulisan.</p>
@@ -148,10 +151,10 @@
             <div class="no-print flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
                     <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">✍️ Penyusun Surat Lamaran Kerja</h2>
-                    <p class="text-slate-600 text-sm mt-1">Isi formulir di sebelah kiri dan pratinjau surat akan terupdate secara otomatis di sebelah kanan.</p>
+                    <p class="text-slate-600 text-sm mt-1">Isi formulir di sebelah kiri. Pratinjau di sebelah kanan dijamin pas & muat dalam 1 halaman A4.</p>
                 </div>
                 <button onclick="window.print()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3 rounded-2xl shadow-lg transition flex items-center gap-2">
-                    <span>🖨️</span> Cetak / Simpan PDF
+                    <span>🖨️</span> Cetak / Simpan PDF (1 Halaman)
                 </button>
             </div>
 
@@ -222,20 +225,15 @@
                     </div>
                 </div>
 
-                <!-- Live Preview Column -->
+                <!-- Live Preview Column (Optimized 1 Page Compact) -->
                 <div class="lg:col-span-7">
-                    <div class="print-area bg-white p-8 sm:p-12 rounded-3xl shadow-2xl border border-slate-300 font-serif-surat text-sm leading-relaxed space-y-4 text-slate-900" id="surat-render-area">
+                    <div class="print-area bg-white p-6 sm:p-10 rounded-3xl shadow-2xl border border-slate-300 font-serif-surat text-[13px] leading-relaxed space-y-3 text-slate-900" id="surat-render-area">
                         <div class="text-right"><span id="p-kotaSurat">Pekanbaru</span>, <span id="p-tanggalSurat">12 Desember 2026</span></div>
-                        <br>
                         <div>Lampiran : 4 berkas<br>Perihal : Lamaran Pekerjaan</div>
-                        <br>
                         <div>Yth. <span id="p-jabatanTujuan">Manajer Personalia</span><br><span id="p-perusahaan">PT Riau Maju Sejahtera</span><br>di <span id="p-kotaPerusahaan">Pekanbaru</span></div>
-                        <br>
                         <div>Dengan hormat,</div>
-                        <br>
                         <div>Berdasarkan informasi yang saya peroleh dari <span id="p-sumber">situs lowongan kerja resmi</span>, <span id="p-perusahaan-2">PT Riau Maju Sejahtera</span> membuka lowongan pekerjaan untuk posisi <span id="p-posisi">Staf Akuntansi</span>. Sehubungan dengan hal tersebut, saya yang bertanda tangan di bawah ini:</div>
-                        <br>
-                        <div class="pl-6 space-y-1">
+                        <div class="pl-6 space-y-0.5">
                             <div>Nama : <span id="p-nama">Rian Pratama, S.E.</span></div>
                             <div>Tempat/Tanggal Lahir : <span id="p-tempatLahir">Padang</span>, <span id="p-tanggalLahir">14 Maret 2000</span></div>
                             <div>Pendidikan Terakhir : <span id="p-pendidikan">S1 Akuntansi Universitas Riau</span></div>
@@ -243,21 +241,18 @@
                             <div>Nomor Telepon : <span id="p-telepon">081234567890</span></div>
                             <div>Email : <span id="p-email">rian.pratama@email.com</span></div>
                         </div>
-                        <br>
-                        <div>bermaksud mengajukan permohonan kerja untuk mengisi posisi sebagai <span id="p-posisi-2">Staf Akuntansi</span>.</div>
-                        <br>
+                        <div>bermaksud mengajukan permohonan kerja untuk mengisi posisi sebagai <span id="p-posisi-2">Staf Akuntansi</span> di perusahaan yang Bapak/Ibu pimpin.</div>
                         <div>Sebagai bahan pertimbangan Bapak/Ibu, bersama ini saya lampirkan:</div>
-                        <ol class="list-decimal pl-8 space-y-1">
+                        <ol class="list-decimal pl-8 space-y-0.5">
                             <li>Daftar riwayat hidup (CV)</li>
                             <li>Fotokopi ijazah dan transkrip nilai</li>
                             <li>Fotokopi KTP</li>
                             <li>Pas foto berwarna terbaru</li>
                         </ol>
-                        <br>
                         <div>Demikian surat lamaran ini saya buat dengan sebenar-benarnya. Atas perhatian dan kesempatan yang Bapak/Ibu berikan, saya ucapkan terima kasih.</div>
                         <br>
                         <div class="float-right text-right">
-                            Hormat saya,<br><br><br><br>
+                            Hormat saya,<br><br><br>
                             <strong><span id="p-nama-2">Rian Pratama, S.E.</span></strong>
                         </div>
                         <div class="clear-both"></div>
