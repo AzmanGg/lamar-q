@@ -22,7 +22,7 @@
 
     <!-- Top Notification Bar -->
     <div class="no-print bg-gradient-to-r from-blue-700 via-indigo-700 to-purple-700 text-white text-xs font-semibold py-2 px-4 text-center">
-        ✨ Lamar-Q Enterprise Stable Edition • 100% Teruji, Aman, & Handal
+        ✨ Lamar-Q Enterprise Stable Edition • 10 Soal Kuis Pilihan Ganda Profesional
     </div>
 
     <!-- Header / Navbar -->
@@ -267,7 +267,7 @@
             <div id="materi-list" class="space-y-4"></div>
         </section>
 
-        <!-- TAB CONTOH (ROBUST & PROTECTED) -->
+        <!-- TAB CONTOH -->
         <section id="tab-contoh" class="hidden space-y-8">
             <div>
                 <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Contoh Surat Lamaran Berwarna</h2>
@@ -284,7 +284,7 @@
             <div class="bg-white p-8 sm:p-12 rounded-3xl shadow-2xl border border-slate-200 font-serif-surat text-sm leading-relaxed" id="contoh-preview"></div>
         </section>
 
-        <!-- TAB KUIS (ROBUST & PROTECTED) -->
+        <!-- TAB KUIS (10 SOAL) -->
         <section id="tab-kuis" class="hidden space-y-8">
             <div class="max-w-xl mx-auto bg-white p-8 sm:p-10 rounded-3xl shadow-xl border border-slate-200" id="kuis-container">
                 <!-- Kuis dynamic content -->
@@ -301,9 +301,8 @@
         </div>
     </footer>
 
-    <!-- JavaScript Application Logic (Defensive Programming & Null-Safety) -->
+    <!-- JavaScript Application Logic (10 Soal Kuis & All Features) -->
     <script>
-        // Global State & Data Store
         let currentStep = 0;
         const suratDataForm = {
             nama: "Rian Pratama, S.E.", tempatLahir: "Padang", tanggalLahir: "14 Maret 2000",
@@ -527,11 +526,18 @@
             "Tanda Tangan": { bg: "#FCE4EC", border: "#D81B60", text: "#AD1457" }
         };
 
+        // 10 Soal Kuis Komprehensif
         const bankSoal = [
             { tanya: "Urutan bagian surat lamaran kerja resmi yang benar adalah ...", pilihan: ["Tempat dan tanggal, lampiran, perihal, alamat tujuan, salam pembuka, isi, penutup, tanda tangan", "Alamat tujuan, tempat dan tanggal, perihal, lampiran, salam pembuka, isi, penutup, tanda tangan", "Salam pembuka, perihal, lampiran, tempat dan tanggal, alamat tujuan, isi, penutup, tanda tangan", "Tempat dan tanggal, perihal, alamat tujuan, isi, salam pembuka, lampiran, penutup, tanda tangan"], benar: 0, bahas: "Surat lamaran dibuka dengan tempat dan tanggal, lalu lampiran, perihal, dan alamat tujuan, disusul salam pembuka, isi, penutup, dan tanda tangan." },
             { tanya: "Penulisan tempat dan tanggal surat yang baku adalah ...", pilihan: ["Pekanbaru 5 Mei 2026", "Pekanbaru, 5 Mei 2026", "Pekanbaru, 5 mei 2026", "Pekanbaru, 5 Mei 2026."], benar: 1, bahas: "Nama kota diikuti tanda koma, nama bulan diawali huruf kapital, dan tidak diakhiri titik." },
             { tanya: "Penulisan perihal yang sesuai dengan kaidah EYD adalah ...", pilihan: ["Perihal : Lamaran Pekerjaan", "perihal : Lamaran Pekerjaan.", "Perihal : LAMARAN PEKERJAAN.", "Perihal : lamaran pekerjaan,"], benar: 0, bahas: "Perihal diawali huruf kapital, setiap kata penting berhuruf awal kapital, dan tidak menggunakan tanda baca di akhir." },
-            { tanya: "Singkatan Yth. pada alamat tujuan surat berarti ...", pilihan: ["Yang terhormat", "Yang tertulis", "Yth. hormat", "Yang terhitung"], benar: 0, bahas: "Yth. adalah singkatan baku dari Yang terhormat dan diakhiri dengan tanda titik." }
+            { tanya: "Singkatan Yth. pada alamat tujuan surat berarti ...", pilihan: ["Yang terhormat", "Yang tertulis", "Yth. hormat", "Yang terhitung"], benar: 0, bahas: "Yth. adalah singkatan baku dari Yang terhormat dan diakhiri dengan tanda titik." },
+            { tanya: "Penulisan salam pembuka yang baku dan benar adalah ...", pilihan: ["Dengan Hormat,", "Dengan hormat.", "DENGAN HORMAT,", "Dengan hormat,"], benar: 3, bahas: "Salam pembuka ditulis dengan huruf kapital hanya pada kata pertama ('Dengan hormat,') dan diakhiri tanda koma." },
+            { tanya: "Kata ganti orang pertama yang tepat digunakan dalam surat lamaran kerja adalah ...", pilihan: ["saya", "aku", "kami", "penulis"], benar: 0, bahas: "Kata ganti orang pertama tunggal yang baku dan resmi adalah 'saya'." },
+            { tanya: "Penulisan kata depan 'di' yang benar terdapat pada kalimat ...", pilihan: ["Saya bekerja di PT Maju.", "Surat ini di buat oleh saya.", "Ia tinggal dipekanbaru.", "Buku itu di baca pelamar."], benar: 0, bahas: "Kata depan 'di' ditulis terpisah jika diikuti keterangan tempat (di PT Maju). Awalan 'di-' ditulis serangkai jika diikuti kata kerja pasif." },
+            { tanya: "Penulisan ucapan terima kasih pada bagian penutup surat yang benar adalah ...", pilihan: ["terima kasih", "terimakasih", "terima-kasih", "Terima Kasih"], benar: 0, bahas: "Gabungan kata 'terima kasih' ditulis terpisah dan merupakan bentuk baku dalam bahasa Indonesia." },
+            { tanya: "Salam penutup yang lazim dan baku dalam surat lamaran kerja adalah ...", pilihan: ["Hormat saya,", "Wassalam,", "Salam sejahtera,", "Tertanda,"], benar: 0, bahas: "Salam penutup 'Hormat saya,' diikuti tanda koma adalah bentuk resmi dan sopan dalam surat lamaran kerja." },
+            { tanya: "Penulisan rincian lampiran yang benar pada awal surat adalah ...", pilihan: ["Lampiran : 4 berkas", "lampiran : 4 (empat) lembar.", "Lampiran: 4 Berkas.", "LAMPIRAN : empat lembar"], benar: 0, bahas: "Kata Lampiran diawali huruf kapital, diikuti titik dua, jumlah berkas, dan tanpa diakhiri tanda titik." }
         ];
 
         const contohData = [
@@ -681,7 +687,7 @@
             }
         }
 
-        // Kuis Logic & Renderer (Null-safe)
+        // Kuis Logic & Renderer (10 Soal, Null-safe)
         let kuisNo = 0;
         let kuisSkor = 0;
         let kuisPilih = -1;
@@ -712,11 +718,11 @@
             container.innerHTML = `
                 <div class="space-y-6">
                     <div class="flex justify-between items-center text-xs font-bold text-slate-400 uppercase tracking-wider">
-                        <span>Soal ${kuisNo + 1} dari ${bankSoal.size}</span>
+                        <span>Soal ${kuisNo + 1} dari ${bankSoal.length}</span>
                         <span class="bg-blue-50 text-blue-700 px-3 py-1 rounded-full border border-blue-200">Skor: ${kuisSkor}</span>
                     </div>
                     <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
-                        <div class="bg-blue-600 h-full transition-all duration-300" style="width: ${((kuisNo + 1) / bankSoal.size) * 100}%"></div>
+                        <div class="bg-blue-600 h-full transition-all duration-300" style="width: ${((kuisNo + 1) / bankSoal.length) * 100}%"></div>
                     </div>
                     <h3 class="font-extrabold text-slate-900 text-lg leading-snug">${soal.tanya}</h3>
                     <div class="space-y-3">
@@ -742,7 +748,7 @@
                             </p>
                             <p class="text-xs text-slate-600 leading-relaxed">${soal.bahas}</p>
                             <button onclick="lanjutKuis()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl text-sm shadow-md transition mt-2">
-                                ${kuisNo + 1 >= bankSoal.size ? 'Lihat Hasil Akhir →' : 'Soal Berikutnya →'}
+                                ${kuisNo + 1 >= bankSoal.length ? 'Lihat Hasil Akhir →' : 'Soal Berikutnya →'}
                             </button>
                         </div>
                     ` : ''}
@@ -757,7 +763,7 @@
         }
 
         function lanjutKuis() {
-            if (kuisNo + 1 >= bankSoal.size) {
+            if (kuisNo + 1 >= bankSoal.length) {
                 kuisSelesai = true;
             } else {
                 kuisNo++;
