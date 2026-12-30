@@ -5,27 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lamar-Q — Portal & Generator Surat Lamaran & CV Profesional</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&display=swap');
         body { font-family: 'Plus Jakarta Sans', sans-serif; }
         .font-serif-surat { font-family: 'Merriweather', 'Times New Roman', serif; }
+
         @media print {
-            body * { visibility: hidden; }
-            #surat-render-area, #surat-render-area * { visibility: visible; }
-            #surat-render-area { position: absolute; left: 0; top: 0; width: 100%; }
+            body * { visibility: hidden !important; }
+            .print-container, .print-container * { visibility: visible !important; }
+            .print-container { position: absolute; left: 0; top: 0; width: 100%; margin: 0; padding: 20px; background: white; }
+            no-print { display: none !important; }
         }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col selection:bg-blue-600 selection:text-white">
 
     <!-- Top Notification Bar -->
-    <div class="bg-gradient-to-r from-blue-700 via-indigo-700 to-purple-700 text-white text-xs font-semibold py-2 px-4 text-center">
-        ✨ Edisi Terbaru • Generator PDF Surat Lamaran Dioptimalkan (Anti-Kosong)
+    <div class="no-print bg-gradient-to-r from-blue-700 via-indigo-700 to-purple-700 text-white text-xs font-semibold py-2 px-4 text-center">
+        ✨ Lamar-Q Professional Edition • Generator Surat & CV 100% Andal & Siap Cetak PDF
     </div>
 
     <!-- Header / Navbar -->
-    <header class="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+    <header class="no-print bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50 shadow-sm">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
             <div class="flex items-center space-x-3 cursor-pointer group" onclick="pindahTab('beranda')">
                 <div class="w-10 h-10 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-xl shadow-md group-hover:scale-105 transition">📝</div>
@@ -69,7 +70,6 @@
 
         <!-- TAB BERANDA -->
         <section id="tab-beranda" class="space-y-10">
-            <!-- Hero Banner -->
             <div class="relative overflow-hidden bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-700 text-white rounded-3xl p-8 sm:p-12 shadow-2xl">
                 <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
                 <div class="relative z-10 max-w-2xl">
@@ -80,20 +80,19 @@
                         Buat Surat Lamaran Kerja Baku & CV Profesional Instan.
                     </h1>
                     <p class="text-blue-100 text-base sm:text-lg leading-relaxed mb-8">
-                        Susun surat lamaran kerja resmi sesuai EYD dan CV ATS-friendly dengan mudah, cepat, dan siap unduh PDF.
+                        Susun surat lamaran kerja resmi sesuai EYD dan CV ATS-friendly dengan mudah, cepat, dan siap cetak PDF.
                     </p>
                     <div class="flex flex-wrap gap-4">
-                        <button onclick="pindahTab('buat')" class="bg-amber-400 hover:bg-amber-500 text-slate-900 font-extrabold px-7 py-3.5 rounded-2xl shadow-xl shadow-amber-400/20 transition transform hover:-translate-y-1">
+                        <button onclick="pindahTab('buat')" class="bg-amber-400 hover:bg-amber-500 text-slate-900 font-extrabold px-7 py-3.5 rounded-2xl shadow-xl transition transform hover:-translate-y-1">
                             ✍️ Buat Surat Lamaran
                         </button>
-                        <button onclick="pindahTab('cv')" class="bg-emerald-400 hover:bg-emerald-500 text-slate-900 font-extrabold px-7 py-3.5 rounded-2xl shadow-xl shadow-emerald-400/20 transition transform hover:-translate-y-1">
+                        <button onclick="pindahTab('cv')" class="bg-emerald-400 hover:bg-emerald-500 text-slate-900 font-extrabold px-7 py-3.5 rounded-2xl shadow-xl transition transform hover:-translate-y-1">
                             ✨ Buat CV-ku
                         </button>
                     </div>
                 </div>
             </div>
 
-            <!-- Features Grid -->
             <div>
                 <div class="flex justify-between items-center mb-6">
                     <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">Pilih Layanan Profesional</h2>
@@ -103,7 +102,7 @@
                     <div onclick="pindahTab('buat')" class="group bg-white hover:bg-amber-50/50 border-2 border-amber-200 hover:border-amber-400 p-6 rounded-3xl cursor-pointer shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
                         <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition">✍️</div>
                         <h3 class="font-extrabold text-slate-900 text-base mb-1">Buat Surat</h3>
-                        <p class="text-xs text-slate-500 leading-relaxed">Susun surat lamaran resmi & unduh PDF.</p>
+                        <p class="text-xs text-slate-500 leading-relaxed">Susun surat lamaran resmi & cetak PDF.</p>
                     </div>
                     <div onclick="pindahTab('cv')" class="group bg-white hover:bg-emerald-50/50 border border-slate-200 hover:border-emerald-300 p-6 rounded-3xl cursor-pointer shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
                         <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition">✨</div>
@@ -129,37 +128,125 @@
             </div>
         </section>
 
-        <!-- TAB BUAT SURAT LAMARAN -->
+        <!-- TAB BUAT SURAT LAMARAN (REDESIGNED & BULLETPROOF) -->
         <section id="tab-buat" class="hidden space-y-8">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
                     <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">✍️ Penyusun Surat Lamaran Kerja</h2>
-                    <p class="text-slate-600 text-sm mt-1">Lengkapi formulir di bawah ini untuk merakit surat lamaran kerja resmi sesuai EYD.</p>
+                    <p class="text-slate-600 text-sm mt-1">Lengkapi data di bawah ini untuk merakit surat lamaran kerja resmi sesuai EYD.</p>
                 </div>
-                <div id="step-indicator" class="text-sm font-bold text-blue-700 bg-blue-50 px-4 py-2 rounded-2xl border border-blue-200 shadow-sm">
-                    Langkah 1 dari 5
-                </div>
+                <button onclick="cetakSurat()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3 rounded-2xl shadow-lg transition flex items-center gap-2">
+                    <span>🖨️</span> Cetak / Simpan PDF
+                </button>
             </div>
 
-            <!-- Progress Bar -->
-            <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
-                <div id="form-progress" class="bg-blue-600 h-full transition-all duration-300" style="width: 20%;"></div>
-            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Form Inputs -->
+                <div class="lg:col-span-5 bg-white p-6 sm:p-8 rounded-3xl shadow-xl border border-slate-200 space-y-4">
+                    <h3 class="font-extrabold text-lg text-slate-900 border-b pb-3">Formulir Data Surat</h3>
 
-            <div class="bg-white p-6 sm:p-10 rounded-3xl shadow-xl border border-slate-200">
-                <div id="form-step-content" class="space-y-5"></div>
-
-                <div id="form-error-msg" class="hidden bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold p-3 rounded-xl mt-4">
-                    ⚠️ Harap isi semua kolom wajib sebelum melanjutkan ke langkah berikutnya.
+                    <div class="space-y-3 max-h-[600px] overflow-y-auto pr-2">
+                        <div>
+                            <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1">Kota Pembuatan Surat</label>
+                            <input type="text" id="s-kotaSurat" value="Pekanbaru" oninput="updateSurat()" class="w-full border rounded-xl p-3 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1">Tanggal Surat</label>
+                            <input type="text" id="s-tanggalSurat" value="12 Desember 2026" oninput="updateSurat()" class="w-full border rounded-xl p-3 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1">Jabatan yang Dituju</label>
+                            <input type="text" id="s-jabatanTujuan" value="Manajer Personalia" oninput="updateSurat()" class="w-full border rounded-xl p-3 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1">Nama Perusahaan / Instansi</label>
+                            <input type="text" id="s-perusahaan" value="PT Riau Maju Sejahtera" oninput="updateSurat()" class="w-full border rounded-xl p-3 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1">Kota Perusahaan</label>
+                            <input type="text" id="s-kotaPerusahaan" value="Pekanbaru" oninput="updateSurat()" class="w-full border rounded-xl p-3 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1">Posisi yang Dilamar</label>
+                            <input type="text" id="s-posisi" value="Staf Akuntansi" oninput="updateSurat()" class="w-full border rounded-xl p-3 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1">Sumber Informasi</label>
+                            <input type="text" id="s-sumber" value="situs lowongan kerja resmi" oninput="updateSurat()" class="w-full border rounded-xl p-3 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1">Nama Lengkap & Gelar</label>
+                            <input type="text" id="s-nama" value="Rian Pratama, S.E." oninput="updateSurat()" class="w-full border rounded-xl p-3 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1">Tempat Lahir</label>
+                                <input type="text" id="s-tempatLahir" value="Padang" oninput="updateSurat()" class="w-full border rounded-xl p-3 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1">Tanggal Lahir</label>
+                                <input type="text" id="s-tanggalLahir" value="14 Maret 2000" oninput="updateSurat()" class="w-full border rounded-xl p-3 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1">Pendidikan Terakhir</label>
+                            <input type="text" id="s-pendidikan" value="S1 Akuntansi Universitas Riau" oninput="updateSurat()" class="w-full border rounded-xl p-3 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1">Alamat Domisili</label>
+                            <input type="text" id="s-alamat" value="Jl. Sudirman No. 45, Pekanbaru" oninput="updateSurat()" class="w-full border rounded-xl p-3 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1">Nomor Telepon</label>
+                            <input type="text" id="s-telepon" value="081234567890" oninput="updateSurat()" class="w-full border rounded-xl p-3 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1">Email</label>
+                            <input type="text" id="s-email" value="rian.pratama@email.com" oninput="updateSurat()" class="w-full border rounded-xl p-3 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        </div>
+                    </div>
                 </div>
 
-                <div class="flex justify-between pt-6 border-t border-slate-100 mt-6">
-                    <button type="button" id="btn-prev" onclick="langkahSebelumnya()" class="px-6 py-3 rounded-2xl border border-slate-300 text-slate-700 font-bold hover:bg-slate-100 transition hidden">
-                        ← Kembali
-                    </button>
-                    <button type="button" id="btn-next" onclick="langkahBerikutnya()" class="px-8 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold shadow-lg shadow-blue-500/25 transition ml-auto">
-                        Lanjut →
-                    </button>
+                <!-- Live Preview Column -->
+                <div class="lg:col-span-7">
+                    <div class="print-container bg-white p-8 sm:p-12 rounded-3xl shadow-2xl border border-slate-300 font-serif-surat text-sm leading-relaxed space-y-4 text-slate-900" id="surat-render-area">
+                        <div class="text-right"><span id="p-kotaSurat">Pekanbaru</span>, <span id="p-tanggalSurat">12 Desember 2026</span></div>
+                        <br>
+                        <div>Lampiran : 4 berkas<br>Perihal : Lamaran Pekerjaan</div>
+                        <br>
+                        <div>Yth. <span id="p-jabatanTujuan">Manajer Personalia</span><br><span id="p-perusahaan">PT Riau Maju Sejahtera</span><br>di <span id="p-kotaPerusahaan">Pekanbaru</span></div>
+                        <br>
+                        <div>Dengan hormat,</div>
+                        <br>
+                        <div>Berdasarkan informasi yang saya peroleh dari <span id="p-sumber">situs lowongan kerja resmi</span>, <span id="p-perusahaan-2">PT Riau Maju Sejahtera</span> membuka lowongan pekerjaan untuk posisi <span id="p-posisi">Staf Akuntansi</span>. Sehubungan dengan hal tersebut, saya yang bertanda tangan di bawah ini:</div>
+                        <br>
+                        <div class="pl-6 space-y-1">
+                            <div>Nama : <span id="p-nama">Rian Pratama, S.E.</span></div>
+                            <div>Tempat/Tanggal Lahir : <span id="p-tempatLahir">Padang</span>, <span id="p-tanggalLahir">14 Maret 2000</span></div>
+                            <div>Pendidikan Terakhir : <span id="p-pendidikan">S1 Akuntansi Universitas Riau</span></div>
+                            <div>Alamat : <span id="p-alamat">Jl. Sudirman No. 45, Pekanbaru</span></div>
+                            <div>Nomor Telepon : <span id="p-telepon">081234567890</span></div>
+                            <div>Email : <span id="p-email">rian.pratama@email.com</span></div>
+                        </div>
+                        <br>
+                        <div>bermaksud mengajukan permohonan kerja untuk mengisi posisi sebagai <span id="p-posisi-2">Staf Akuntansi</span>.</div>
+                        <br>
+                        <div>Sebagai bahan pertimbangan Bapak/Ibu, bersama ini saya lampirkan:</div>
+                        <ol class="list-decimal pl-8 space-y-1">
+                            <li>Daftar riwayat hidup (CV)</li>
+                            <li>Fotokopi ijazah dan transkrip nilai</li>
+                            <li>Fotokopi KTP</li>
+                            <li>Pas foto berwarna terbaru</li>
+                        </ol>
+                        <br>
+                        <div>Demikian surat lamaran ini saya buat dengan sebenar-benarnya. Atas perhatian dan kesempatan yang Bapak/Ibu berikan, saya ucapkan terima kasih.</div>
+                        <br>
+                        <div class="float-right text-right">
+                            Hormat saya,<br><br><br><br>
+                            <strong><span id="p-nama-2">Rian Pratama, S.E.</span></strong>
+                        </div>
+                        <div class="clear-both"></div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -171,8 +258,8 @@
                     <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">✨ Buat CV-ku (Curriculum Vitae)</h2>
                     <p class="text-slate-600 text-sm mt-1">Isi formulir data profesional Anda di bawah ini dan unduh CV siap lamar.</p>
                 </div>
-                <button onclick="unduhCVPDF()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3 rounded-2xl shadow-lg transition flex items-center gap-2">
-                    <span>📥</span> Unduh CV PDF
+                <button onclick="cetakCV()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3 rounded-2xl shadow-lg transition flex items-center gap-2">
+                    <span>🖨️</span> Cetak / Simpan CV PDF
                 </button>
             </div>
 
@@ -181,53 +268,53 @@
                 <div class="lg:col-span-5 bg-white p-6 sm:p-8 rounded-3xl shadow-xl border border-slate-200 space-y-6">
                     <h3 class="font-extrabold text-lg text-slate-900 border-b pb-3">Data Diri & Pengalaman</h3>
 
-                    <div class="space-y-4">
+                    <div class="space-y-4 max-h-[600px] overflow-y-auto pr-2">
                         <div>
                             <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1">Nama Lengkap & Gelar</label>
-                            <input type="text" id="cv-nama" value="Rian Pratama, S.E." oninput="updateCV()" class="w-full border border-slate-300 rounded-xl p-3 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                            <input type="text" id="cv-nama" value="Rian Pratama, S.E." oninput="updateCV()" class="w-full border rounded-xl p-3 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
                         </div>
                         <div>
                             <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1">Profesi / Keahlian Utama (Headline)</label>
-                            <input type="text" id="cv-headline" value="Akuntan & Analis Keuangan Profesional" oninput="updateCV()" class="w-full border border-slate-300 rounded-xl p-3 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                            <input type="text" id="cv-headline" value="Akuntan & Analis Keuangan Profesional" oninput="updateCV()" class="w-full border rounded-xl p-3 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
                         </div>
                         <div class="grid grid-cols-2 gap-3">
                             <div>
                                 <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1">Nomor Telepon</label>
-                                <input type="text" id="cv-telp" value="081234567890" oninput="updateCV()" class="w-full border border-slate-300 rounded-xl p-3 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                                <input type="text" id="cv-telp" value="081234567890" oninput="updateCV()" class="w-full border rounded-xl p-3 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
                             </div>
                             <div>
                                 <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1">Email</label>
-                                <input type="text" id="cv-email" value="rian.pratama@email.com" oninput="updateCV()" class="w-full border border-slate-300 rounded-xl p-3 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                                <input type="text" id="cv-email" value="rian.pratama@email.com" oninput="updateCV()" class="w-full border rounded-xl p-3 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
                             </div>
                         </div>
                         <div>
                             <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1">Domisili / Alamat</label>
-                            <input type="text" id="cv-alamat" value="Jl. Sudirman No. 45, Pekanbaru" oninput="updateCV()" class="w-full border border-slate-300 rounded-xl p-3 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                            <input type="text" id="cv-alamat" value="Jl. Sudirman No. 45, Pekanbaru" oninput="updateCV()" class="w-full border rounded-xl p-3 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
                         </div>
                         <div>
                             <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1">Ringkasan Profesional (Tentang Saya)</label>
-                            <textarea id="cv-ringkasan" rows="3" oninput="updateCV()" class="w-full border border-slate-300 rounded-xl p-3 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">Lulusan S1 Akuntansi dengan pengalaman 2 tahun dalam menyusun laporan keuangan, analisis pajak, dan audit internal. Memiliki ketelitian tinggi dan kemampuan operasional Microsoft Excel tingkat lanjut.</textarea>
+                            <textarea id="cv-ringkasan" rows="3" oninput="updateCV()" class="w-full border rounded-xl p-3 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">Lulusan S1 Akuntansi dengan pengalaman 2 tahun dalam menyusun laporan keuangan, analisis pajak, dan audit internal. Memiliki ketelitian tinggi dan kemampuan operasional Microsoft Excel tingkat lanjut.</textarea>
                         </div>
                         <div>
                             <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1">Pendidikan Terakhir</label>
-                            <textarea id="cv-pendidikan" rows="2" oninput="updateCV()" class="w-full border border-slate-300 rounded-xl p-3 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">S1 Akuntansi, Universitas Riau (IPK 3.82 / 4.00) — Lulus Tahun 2024</textarea>
+                            <textarea id="cv-pendidikan" rows="2" oninput="updateCV()" class="w-full border rounded-xl p-3 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">S1 Akuntansi, Universitas Riau (IPK 3.82 / 4.00) — Lulus Tahun 2024</textarea>
                         </div>
                         <div>
                             <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1">Pengalaman Kerja</label>
-                            <textarea id="cv-pengalaman" rows="3" oninput="updateCV()" class="w-full border border-slate-300 rounded-xl p-3 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">Staff Keuangan di CV Berkah Jaya (2024 - Sekarang)
+                            <textarea id="cv-pengalaman" rows="3" oninput="updateCV()" class="w-full border rounded-xl p-3 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">Staff Keuangan di CV Berkah Jaya (2024 - Sekarang)
 • Mengelola pembukuan harian & laporan laba rugi.
 • Mengurangi selisih pencatatan keuangan hingga 15%.</textarea>
                         </div>
                         <div>
                             <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1">Keahlian (Pisahkan dengan koma)</label>
-                            <input type="text" id="cv-keahlian" value="Microsoft Excel, Perpajakan, Audit Internal, Penyusunan Laporan Keuangan, SAP, Komunikasi" oninput="updateCV()" class="w-full border border-slate-300 rounded-xl p-3 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                            <input type="text" id="cv-keahlian" value="Microsoft Excel, Perpajakan, Audit Internal, Penyusunan Laporan Keuangan, SAP, Komunikasi" oninput="updateCV()" class="w-full border rounded-xl p-3 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
                         </div>
                     </div>
                 </div>
 
                 <!-- Live Preview Column -->
                 <div class="lg:col-span-7">
-                    <div class="sticky top-24 bg-white p-8 sm:p-12 rounded-3xl shadow-2xl border border-slate-300 space-y-6" id="cv-preview-area">
+                    <div class="print-container bg-white p-8 sm:p-12 rounded-3xl shadow-2xl border border-slate-300 space-y-6" id="cv-preview-area">
                         <!-- CV Header -->
                         <div class="border-b-2 border-slate-800 pb-5">
                             <h2 id="prev-nama" class="text-2xl font-extrabold text-slate-900 uppercase tracking-wide">Rian Pratama, S.E.</h2>
@@ -310,7 +397,7 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-white border-t border-slate-200 mt-20 py-8 text-center text-slate-500 text-xs">
+    <footer class="no-print bg-white border-t border-slate-200 mt-20 py-8 text-center text-slate-500 text-xs">
         <div class="max-w-6xl mx-auto px-4 space-y-2">
             <p class="font-bold text-slate-700">Lamar-Q Professional Web Edition &copy; 2026</p>
             <p>Aplikasi edukasi & penyusun surat lamaran kerja resmi dengan standar bahasa Indonesia yang baku.</p>
@@ -319,6 +406,33 @@
 
     <!-- JavaScript Application Logic -->
     <script>
+        // Real-time Surat Update
+        function updateSurat() {
+            const fields = [
+                'kotaSurat', 'tanggalSurat', 'jabatanTujuan', 'perusahaan', 'kotaPerusahaan',
+                'posisi', 'sumber', 'nama', 'tempatLahir', 'tanggalLahir', 'pendidikan',
+                'alamat', 'telepon', 'email'
+            ];
+            fields.forEach(f => {
+                const val = document.getElementById('s-' + f).value;
+                const elems = document.querySelectorAll('#p-' + f, '#p-' + f + '-2');
+                elems.forEach(el => el.textContent = val);
+                // Also handle single id matches
+                const singleEl = document.getElementById('p-' + f);
+                if (singleEl) singleEl.textContent = val;
+                const singleEl2 = document.getElementById('p-' + f + '-2');
+                if (singleEl2) singleEl2.textContent = val;
+            });
+        }
+
+        function cetakSurat() {
+            window.print();
+        }
+
+        function cetakCV() {
+            window.print();
+        }
+
         // CV Live Update
         function updateCV() {
             const nama = document.getElementById('cv-nama').value;
@@ -344,39 +458,6 @@
             document.getElementById('prev-keahlian').innerHTML = keahlianArr.map(k => `
                 <span class="bg-slate-100 text-slate-800 text-[11px] font-bold px-2.5 py-1 rounded-lg border border-slate-200">${k}</span>
             `).join('');
-        }
-
-        function unduhCVPDF() {
-            const element = document.getElementById('cv-preview-area');
-            const nama = document.getElementById('cv-nama').value || 'CV_Pelamar';
-            const opt = {
-                margin: 10,
-                filename: `CV_${nama.replace(/[^a-zA-Z0-9]/g, '_')}.pdf`,
-                image: { type: 'jpeg', quality: 0.98 },
-                html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
-                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-            };
-            html2pdf().from(element).set(opt).save();
-        }
-
-        function unduhSuratPDF() {
-            const element = document.getElementById('surat-render-area');
-            if (!element) {
-                alert("Pratinjau surat belum dimuat. Pastikan Anda berada di langkah terakhir (Pratinjau).");
-                return;
-            }
-            const nama = suratDataForm.nama || 'Pelamar';
-            const opt = {
-                margin: 10,
-                filename: `Surat_Lamaran_${nama.replace(/[^a-zA-Z0-9]/g, '_')}.pdf`,
-                image: { type: 'jpeg', quality: 0.98 },
-                html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
-                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-            };
-            html2pdf().from(element).set(opt).save().catch(err => {
-                console.error(err);
-                window.print();
-            });
         }
 
         // Materi Data
@@ -440,8 +521,6 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
 
             if (tab === 'materi') renderMateri();
-            if (tab === 'buat') renderFormStep();
-            if (tab === 'cv') updateCV();
             if (tab === 'contoh') renderContoh(0);
             if (tab === 'kuis') renderKuis();
         }
@@ -482,133 +561,6 @@
             body.classList.toggle('hidden');
             arrow.textContent = body.classList.contains('hidden') ? '▼' : '▲';
             arrow.style.transform = body.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
-        }
-
-        // Buat Surat State & Logic
-        let currentStep = 0;
-        const suratDataForm = {
-            nama: "Rian Pratama, S.E.", tempatLahir: "Padang", tanggalLahir: "14 Maret 2000",
-            alamat: "Jl. Sudirman No. 45, Pekanbaru", telepon: "081234567890", email: "rian.pratama@email.com",
-            kotaSurat: "Pekanbaru", tanggalSurat: "12 Desember 2026", jabatanTujuan: "Manajer Personalia",
-            perusahaan: "PT Riau Maju Sejahtera", kotaPerusahaan: "Pekanbaru", posisi: "Staf Akuntansi",
-            sumber: "situs lowongan kerja resmi", pendidikan: "S1 Akuntansi Universitas Riau", keahlian: "Menguasai laporan keuangan, perpajakan, dan Microsoft Excel tingkat lanjut.",
-            pengalaman: "Staff Keuangan di CV Berkah Jaya (2024-2025)", lampiran: ["Daftar riwayat hidup", "Fotokopi ijazah dan transkrip nilai", "Fotokopi KTP", "Pas foto berwarna terbaru"]
-        };
-
-        const steps = [
-            { title: "Data Diri Pelamar", fields: [
-                { key: "nama", label: "Nama Lengkap dengan Gelar", required: true },
-                { key: "tempatLahir", label: "Tempat Lahir", required: true },
-                { key: "tanggalLahir", label: "Tanggal Lahir (contoh: 14 Maret 2000)", required: true },
-                { key: "alamat", label: "Alamat Domisili", textarea: true, required: true },
-                { key: "telepon", label: "Nomor Telepon / WhatsApp", required: true },
-                { key: "email", label: "Alamat Email", required: true }
-            ]},
-            { title: "Tujuan & Lowongan", fields: [
-                { key: "kotaSurat", label: "Kota Tempat Surat Dibuat", required: true },
-                { key: "tanggalSurat", label: "Tanggal Surat", required: true },
-                { key: "jabatanTujuan", label: "Jabatan Tujuan (misal: Manajer HRD)", required: true },
-                { key: "perusahaan", label: "Nama Perusahaan / Instansi", required: true },
-                { key: "kotaPerusahaan", label: "Kota Perusahaan", required: true },
-                { key: "posisi", label: "Posisi yang Dilamar", required: true },
-                { key: "sumber", label: "Sumber Informasi Lowongan", required: true }
-            ]},
-            { title: "Pendidikan & Keahlian", fields: [
-                { key: "pendidikan", label: "Pendidikan Terakhir", required: true },
-                { key: "keahlian", label: "Keahlian Utama", textarea: true, required: false }
-            ]},
-            { title: "Pengalaman Kerja", fields: [
-                { key: "pengalaman", label: "Pengalaman Kerja / Organisasi", textarea: true, required: false }
-            ]},
-            { title: "Pratinjau & Unduh PDF", preview: true }
-        ];
-
-        function renderFormStep() {
-            const stepIndicator = document.getElementById('step-indicator');
-            if (stepIndicator) stepIndicator.textContent = `Langkah ${currentStep + 1} dari ${steps.length}: ${steps[currentStep].title}`;
-            const progress = document.getElementById('form-progress');
-            if (progress) progress.style.width = `${((currentStep + 1) / steps.length) * 100}%`;
-
-            const content = document.getElementById('form-step-content');
-            if (!content) return;
-            const btnPrev = document.getElementById('btn-prev');
-            const btnNext = document.getElementById('btn-next');
-            const errorMsg = document.getElementById('form-error-msg');
-            if (errorMsg) errorMsg.classList.add('hidden');
-
-            if (currentStep > 0) btnPrev.classList.remove('hidden');
-            else btnPrev.classList.add('hidden');
-
-            if (currentStep === steps.length - 1) {
-                btnNext.textContent = "📥 Simpan & Unduh PDF";
-                btnNext.onclick = unduhSuratPDF;
-                btnNext.className = "px-8 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-lg shadow-emerald-500/25 transition ml-auto";
-            } else {
-                btnNext.textContent = "Lanjut →";
-                btnNext.onclick = langkahBerikutnya;
-                btnNext.className = "px-8 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold shadow-lg shadow-blue-500/25 transition ml-auto";
-            }
-
-            const step = steps[currentStep];
-            if (step.preview) {
-                content.innerHTML = `
-                    <div class="space-y-6">
-                        <div class="bg-emerald-50 border border-emerald-200 p-5 rounded-2xl text-sm text-emerald-900 flex items-center gap-3">
-                            <span class="text-2xl">✨</span>
-                            <div>
-                                <span class="font-bold block">Surat Anda Siap!</span>
-                                Surat lamaran telah tersusun rapi sesuai kaidah bahasa baku. Klik tombol hijau di bawah untuk mengunduh dokumen PDF.
-                            </div>
-                        </div>
-                        <div id="surat-render-area" class="bg-white border border-slate-300 p-8 sm:p-12 rounded-3xl shadow-xl font-serif-surat text-sm leading-relaxed space-y-4 text-slate-800">
-                            ${bangunHTMLSurat()}
-                        </div>
-                    </div>
-                `;
-            } else {
-                content.innerHTML = step.fields.map(f => `
-                    <div>
-                        <label class="block text-sm font-extrabold text-slate-800 mb-2">${f.label} ${f.required ? '<span class="text-rose-500">*</span>' : ''}</label>
-                        ${f.textarea ?
-                            `<textarea rows="3" id="field-${f.key}" oninput="suratDataForm['${f.key}'] = this.value" class="w-full border border-slate-300 rounded-2xl p-4 text-slate-900 focus:ring-2 focus:ring-blue-500 focus:outline-none transition bg-slate-50/50">${suratDataForm[f.key] || ''}</textarea>` :
-                            `<input type="text" id="field-${f.key}" value="${suratDataForm[f.key] || ''}" oninput="suratDataForm['${f.key}'] = this.value" class="w-full border border-slate-300 rounded-2xl p-4 text-slate-900 focus:ring-2 focus:ring-blue-500 focus:outline-none transition bg-slate-50/50">`
-                        }
-                    </div>
-                `).join('');
-            }
-        }
-
-        function langkahBerikutnya() {
-            const step = steps[currentStep];
-            if (!step.preview) {
-                // Check required fields
-                for (let f of step.fields) {
-                    if (f.required && (!suratDataForm[f.key] || suratDataForm.key.trim() === "")) {
-                        const errorMsg = document.getElementById('form-error-msg');
-                        if (errorMsg) errorMsg.classList.remove('hidden');
-                        const el = document.getElementById(`field-${f.key}`);
-                        if (el) {
-                            el.focus();
-                            el.classList.add('border-rose-500', 'bg-rose-50/30');
-                        }
-                        return;
-                    }
-                }
-            }
-
-            if (currentStep < steps.length - 1) {
-                currentStep++;
-                renderFormStep();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-        }
-
-        function langkahSebelumnya() {
-            if (currentStep > 0) {
-                currentStep--;
-                renderFormStep();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
         }
 
         // Initialize default tab
