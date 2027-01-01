@@ -46,7 +46,7 @@ val warnaBagian: Map<String, Color> = mapOf(
     SuratBuilder.L_SALAM_PEMBUKA to Color(0xFF00897B),
     SuratBuilder.L_ISI to Color(0xFF1E88E5),
     SuratBuilder.L_PENUTUP to Color(0xFF8E24AA),
-    SuratBuilder.L_TANDA_TANGAN to Color(0xFFD81B60)
+    SuratBuilder.L_TANDA_TANGAN to Color(0xFFD81B60),
 )
 
 /**
