@@ -34,52 +34,60 @@
             }
             .no-print { display: none !important; }
         }
+
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col selection:bg-blue-600 selection:text-white">
+<body class="bg-gradient-to-br from-slate-50 via-blue-50/20 to-indigo-50/30 text-slate-800 min-h-screen flex flex-col selection:bg-blue-600 selection:text-white">
 
     <!-- Top Notification Bar -->
-    <div class="no-print bg-gradient-to-r from-blue-700 via-indigo-700 to-purple-700 text-white text-xs font-semibold py-2 px-4 text-center">
-        ✨ Lamar-Q Enterprise Edition • Surat Lamaran Dijamin Pas 1 Halaman & Tanpa Watermark
+    <div class="no-print bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white text-xs font-bold py-2.5 px-4 text-center shadow-inner flex items-center justify-center gap-2">
+        <span>🚀</span> <span>Lamar-Q v2.5 Premium Edition • Dilengkapi Ikon Interaktif & Desain Estetik</span>
     </div>
 
     <!-- Header / Navbar -->
-    <header class="no-print bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+    <header class="no-print bg-white/80 backdrop-blur-xl border-b border-slate-200/80 sticky top-0 z-50 shadow-sm transition-all">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
             <div class="flex items-center space-x-3 cursor-pointer group" onclick="pindahTab('beranda')">
-                <div class="w-10 h-10 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-xl shadow-md group-hover:scale-105 transition">📝</div>
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center text-xl shadow-lg shadow-blue-500/30 group-hover:scale-105 transition">📝</div>
                 <div>
                     <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">Lamar-Q</span>
-                    <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest">Career Portal</span>
+                    <span class="block text-[10px] font-extrabold text-blue-500 uppercase tracking-widest">Career Portal</span>
                 </div>
             </div>
 
-            <nav class="hidden md:flex items-center space-x-1 font-medium text-sm">
-                <button onclick="pindahTab('beranda')" class="px-3 py-2 rounded-xl text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition" id="nav-beranda">Beranda</button>
-                <button onclick="pindahTab('materi')" class="px-3 py-2 rounded-xl text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition" id="nav-materi">Materi</button>
-                <button onclick="pindahTab('buat')" class="px-3 py-2 rounded-xl text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition" id="nav-buat">Buat Surat</button>
-                <button onclick="pindahTab('cv')" class="px-3 py-2 rounded-xl text-slate-600 hover:text-emerald-600 hover:bg-emerald-50 transition text-emerald-700 font-bold" id="nav-cv">✨ Buat CV-ku</button>
-                <button onclick="pindahTab('contoh')" class="px-3 py-2 rounded-xl text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition" id="nav-contoh">Contoh</button>
-                <button onclick="pindahTab('kuis')" class="px-3 py-2 rounded-xl text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition" id="nav-kuis">Kuis</button>
+            <nav class="hidden md:flex items-center space-x-1 font-semibold text-sm">
+                <button onclick="pindahTab('beranda')" class="px-3.5 py-2 rounded-xl text-slate-600 hover:text-blue-600 hover:bg-blue-50/80 transition flex items-center gap-1.5" id="nav-beranda"><span>🏠</span> Beranda</button>
+                <button onclick="pindahTab('materi')" class="px-3.5 py-2 rounded-xl text-slate-600 hover:text-blue-600 hover:bg-blue-50/80 transition flex items-center gap-1.5" id="nav-materi"><span>📖</span> Materi</button>
+                <button onclick="pindahTab('buat')" class="px-3.5 py-2 rounded-xl text-slate-600 hover:text-blue-600 hover:bg-blue-50/80 transition flex items-center gap-1.5" id="nav-buat"><span>✍️</span> Buat Surat</button>
+                <button onclick="pindahTab('cv')" class="px-3.5 py-2 rounded-xl text-emerald-700 hover:bg-emerald-50/80 transition font-extrabold flex items-center gap-1.5" id="nav-cv"><span>✨</span> Buat CV-ku</button>
+                <button onclick="pindahTab('contoh')" class="px-3.5 py-2 rounded-xl text-slate-600 hover:text-blue-600 hover:bg-blue-50/80 transition flex items-center gap-1.5" id="nav-contoh"><span>📄</span> Contoh</button>
+                <button onclick="pindahTab('kuis')" class="px-3.5 py-2 rounded-xl text-slate-600 hover:text-blue-600 hover:bg-blue-50/80 transition flex items-center gap-1.5" id="nav-kuis"><span>📝</span> Kuis</button>
             </nav>
 
             <div class="flex items-center gap-2">
-                <button onclick="pindahTab('cv')" class="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white px-4 py-2 rounded-xl font-bold text-xs shadow-md transition">
-                    📄 Buat CV
+                <button onclick="pindahTab('cv')" class="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white px-4 py-2.5 rounded-xl font-bold text-xs shadow-lg shadow-emerald-500/20 transition flex items-center gap-1.5">
+                    <span>✨</span> Buat CV
                 </button>
-                <button onclick="pindahTab('buat')" class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-4 py-2 rounded-xl font-bold text-xs shadow-md transition hidden sm:block">
-                    ✍️ Buat Surat
+                <button onclick="pindahTab('buat')" class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-4 py-2.5 rounded-xl font-bold text-xs shadow-lg shadow-blue-500/20 transition hidden sm:flex items-center gap-1.5">
+                    <span>✍️</span> Buat Surat
                 </button>
             </div>
         </div>
         <!-- Mobile Navigation -->
-        <div class="md:hidden flex justify-around bg-slate-900 text-slate-300 py-2.5 text-xs font-bold overflow-x-auto">
-            <button onclick="pindahTab('beranda')" id="mnav-beranda" class="px-2 hover:text-amber-400 transition">Beranda</button>
-            <button onclick="pindahTab('materi')" id="mnav-materi" class="px-2 hover:text-amber-400 transition">Materi</button>
-            <button onclick="pindahTab('buat')" id="mnav-buat" class="px-2 hover:text-amber-400 transition">Surat</button>
-            <button onclick="pindahTab('cv')" id="mnav-cv" class="px-2 text-emerald-400 font-extrabold transition">Buat CV</button>
-            <button onclick="pindahTab('contoh')" id="mnav-contoh" class="px-2 hover:text-amber-400 transition">Contoh</button>
-            <button onclick="pindahTab('kuis')" id="mnav-kuis" class="px-2 hover:text-amber-400 transition">Kuis</button>
+        <div class="md:hidden flex justify-around bg-slate-900 text-slate-300 py-3 text-xs font-bold overflow-x-auto px-2">
+            <button onclick="pindahTab('beranda')" id="mnav-beranda" class="px-2 hover:text-amber-400 transition flex items-center gap-1">🏠 Beranda</button>
+            <button onclick="pindahTab('materi')" id="mnav-materi" class="px-2 hover:text-amber-400 transition flex items-center gap-1">📖 Materi</button>
+            <button onclick="pindahTab('buat')" id="mnav-buat" class="px-2 hover:text-amber-400 transition flex items-center gap-1">✍️ Surat</button>
+            <button onclick="pindahTab('cv')" id="mnav-cv" class="px-2 text-emerald-400 font-extrabold transition flex items-center gap-1">✨ Buat CV</button>
+            <button onclick="pindahTab('contoh')" id="mnav-contoh" class="px-2 hover:text-amber-400 transition flex items-center gap-1">📄 Contoh</button>
+            <button onclick="pindahTab('kuis')" id="mnav-kuis" class="px-2 hover:text-amber-400 transition flex items-center gap-1">📝 Kuis</button>
         </div>
     </header>
 
@@ -87,59 +95,77 @@
     <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 md:py-12">
 
         <!-- TAB BERANDA -->
-        <section id="tab-beranda" class="space-y-10">
-            <div class="relative overflow-hidden bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-700 text-white rounded-3xl p-8 sm:p-12 shadow-2xl">
-                <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+        <section id="tab-beranda" class="space-y-12">
+            <!-- Hero Banner -->
+            <div class="relative overflow-hidden bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-700 text-white rounded-3xl p-8 sm:p-14 shadow-2xl shadow-indigo-500/20">
+                <div class="absolute -right-10 -bottom-10 w-80 h-80 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -left-10 -top-10 w-60 h-60 bg-emerald-400/20 rounded-full blur-3xl pointer-events-none"></div>
                 <div class="relative z-10 max-w-2xl">
-                    <span class="inline-flex items-center gap-1.5 bg-white/20 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-full mb-6">
-                        <span>⭐</span> Portal Karir Lengkap 2026
+                    <span class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md text-white text-xs font-bold px-4 py-2 rounded-full mb-6 shadow-sm">
+                        <span>⭐</span> Portal Karir #1 Standar EYD & ATS
                     </span>
                     <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-4">
-                        Buat Surat Lamaran Kerja Baku & CV Profesional Instan.
+                        Wujudkan Karir Impian dengan Dokumen Profesional.
                     </h1>
                     <p class="text-blue-100 text-base sm:text-lg leading-relaxed mb-8">
-                        Susun surat lamaran kerja resmi sesuai EYD dan CV ATS-friendly dengan mudah, cepat, dan siap cetak PDF 1 halaman.
+                        Susun surat lamaran kerja resmi sesuai PUEBI dan buat CV ATS-friendly secara instan, mudah, dan siap cetak 1 halaman.
                     </p>
                     <div class="flex flex-wrap gap-4">
-                        <button onclick="pindahTab('buat')" class="bg-amber-400 hover:bg-amber-500 text-slate-900 font-extrabold px-7 py-3.5 rounded-2xl shadow-xl transition transform hover:-translate-y-1">
-                            ✍️ Buat Surat Lamaran
+                        <button onclick="pindahTab('buat')" class="bg-amber-400 hover:bg-amber-500 text-slate-900 font-extrabold px-8 py-4 rounded-2xl shadow-xl shadow-amber-400/30 transition transform hover:-translate-y-1 flex items-center gap-2">
+                            <span>✍️</span> Buat Surat Lamaran
                         </button>
-                        <button onclick="pindahTab('cv')" class="bg-emerald-400 hover:bg-emerald-500 text-slate-900 font-extrabold px-7 py-3.5 rounded-2xl shadow-xl transition transform hover:-translate-y-1">
-                            ✨ Buat CV-ku
+                        <button onclick="pindahTab('cv')" class="bg-emerald-400 hover:bg-emerald-500 text-slate-900 font-extrabold px-8 py-4 rounded-2xl shadow-xl shadow-emerald-400/30 transition transform hover:-translate-y-1 flex items-center gap-2">
+                            <span>✨</span> Buat CV-ku
                         </button>
                     </div>
                 </div>
             </div>
 
+            <!-- Features Grid (Decorated with Rich Icons & Badges) -->
             <div>
                 <div class="flex justify-between items-center mb-6">
-                    <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">Pilih Layanan Profesional</h2>
-                    <span class="text-xs font-bold text-blue-600 bg-blue-50 px-3 py-1 rounded-xl">5 Menu Utama</span>
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">Pilih Layanan Profesional</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Semua fitur dirancang khusus untuk meningkatkan peluang diterima kerja.</p>
+                    </div>
+                    <span class="text-xs font-extrabold text-blue-700 bg-blue-100/80 px-3.5 py-1.5 rounded-full shadow-sm">5 Fitur Utama</span>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-5">
-                    <div onclick="pindahTab('buat')" class="group bg-white hover:bg-amber-50/50 border-2 border-amber-200 hover:border-amber-400 p-6 rounded-3xl cursor-pointer shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
-                        <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition">✍️</div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-6">
+                    <!-- Buat Surat -->
+                    <div onclick="pindahTab('buat')" class="group relative bg-white hover:bg-gradient-to-b hover:from-amber-50/50 hover:to-white border-2 border-slate-200/80 hover:border-amber-400 p-6 rounded-3xl cursor-pointer shadow-sm hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1.5">
+                        <span class="absolute top-4 right-4 bg-amber-100 text-amber-800 text-[10px] font-extrabold px-2 py-0.5 rounded-full">Favorit</span>
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 to-orange-500 text-white flex items-center justify-center text-2xl mb-5 shadow-lg shadow-amber-500/30 group-hover:scale-110 transition">✍️</div>
                         <h3 class="font-extrabold text-slate-900 text-base mb-1">Buat Surat</h3>
-                        <p class="text-xs text-slate-500 leading-relaxed">Susun surat lamaran resmi & cetak PDF.</p>
+                        <p class="text-xs text-slate-500 leading-relaxed">Susun surat resmi & cetak PDF 1 halaman.</p>
                     </div>
-                    <div onclick="pindahTab('cv')" class="group bg-white hover:bg-emerald-50/50 border border-slate-200 hover:border-emerald-300 p-6 rounded-3xl cursor-pointer shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
-                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition">✨</div>
+
+                    <!-- Buat CV -->
+                    <div onclick="pindahTab('cv')" class="group relative bg-white hover:bg-gradient-to-b hover:from-emerald-50/50 hover:to-white border-2 border-emerald-200/80 hover:border-emerald-400 p-6 rounded-3xl cursor-pointer shadow-sm hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1.5">
+                        <span class="absolute top-4 right-4 bg-emerald-100 text-emerald-800 text-[10px] font-extrabold px-2 py-0.5 rounded-full">ATS-Ready</span>
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-500 text-white flex items-center justify-center text-2xl mb-5 shadow-lg shadow-emerald-500/30 group-hover:scale-110 transition">✨</div>
                         <h3 class="font-extrabold text-slate-900 text-base mb-1">Buat CV-ku</h3>
-                        <p class="text-xs text-slate-500 leading-relaxed">Curriculum Vitae profesional & ATS-ready.</p>
+                        <p class="text-xs text-slate-500 leading-relaxed">Curriculum Vitae profesional instan.</p>
                     </div>
-                    <div onclick="pindahTab('materi')" class="group bg-white hover:bg-blue-50/50 border border-slate-200 hover:border-blue-300 p-6 rounded-3xl cursor-pointer shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
-                        <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition">📖</div>
+
+                    <!-- Materi -->
+                    <div onclick="pindahTab('materi')" class="group bg-white hover:bg-gradient-to-b hover:from-blue-50/50 hover:to-white border-2 border-slate-200/80 hover:border-blue-400 p-6 rounded-3xl cursor-pointer shadow-sm hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1.5">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-blue-500 to-indigo-500 text-white flex items-center justify-center text-2xl mb-5 shadow-lg shadow-blue-500/30 group-hover:scale-110 transition">📖</div>
                         <h3 class="font-extrabold text-slate-900 text-base mb-1">Materi EYD</h3>
                         <p class="text-xs text-slate-500 leading-relaxed">Pelajari 8 bagian struktur surat baku.</p>
                     </div>
-                    <div onclick="pindahTab('contoh')" class="group bg-white hover:bg-purple-50/50 border border-slate-200 hover:border-purple-300 p-6 rounded-3xl cursor-pointer shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
-                        <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition">📄</div>
+
+                    <!-- Contoh -->
+                    <div onclick="pindahTab('contoh')" class="group bg-white hover:bg-gradient-to-b hover:from-purple-50/50 hover:to-white border-2 border-slate-200/80 hover:border-purple-400 p-6 rounded-3xl cursor-pointer shadow-sm hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1.5">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-purple-500 to-pink-500 text-white flex items-center justify-center text-2xl mb-5 shadow-lg shadow-purple-500/30 group-hover:scale-110 transition">📄</div>
                         <h3 class="font-extrabold text-slate-900 text-base mb-1">Contoh Surat</h3>
                         <p class="text-xs text-slate-500 leading-relaxed">Contoh surat dengan penanda warna.</p>
                     </div>
-                    <div onclick="pindahTab('kuis')" class="group bg-white hover:bg-emerald-50/50 border border-slate-200 hover:border-emerald-300 p-6 rounded-3xl cursor-pointer shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
-                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition">📝</div>
-                        <h3 class="font-extrabold text-slate-900 text-base mb-1">Kuis Keren</h3>
+
+                    <!-- Kuis -->
+                    <div onclick="pindahTab('kuis')" class="group bg-white hover:bg-gradient-to-b hover:from-green-50/50 hover:to-white border-2 border-slate-200/80 hover:border-green-400 p-6 rounded-3xl cursor-pointer shadow-sm hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1.5">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-green-500 to-emerald-600 text-white flex items-center justify-center text-2xl mb-5 shadow-lg shadow-green-500/30 group-hover:scale-110 transition">📝</div>
+                        <h3 class="font-extrabold text-slate-900 text-base mb-1">Kuis 10 Soal</h3>
                         <p class="text-xs text-slate-500 leading-relaxed">Uji pemahaman kaidah penulisan.</p>
                     </div>
                 </div>
@@ -150,10 +176,10 @@
         <section id="tab-buat" class="hidden space-y-8">
             <div class="no-print flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
-                    <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">✍️ Penyusun Surat Lamaran Kerja</h2>
-                    <p class="text-slate-600 text-sm mt-1">Isi formulir di sebelah kiri. Pratinjau di sebelah kanan dijamin pas & muat dalam 1 halaman A4.</p>
+                    <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2"><span>✍️</span> Penyusun Surat Lamaran Kerja</h2>
+                    <p class="text-slate-600 text-sm mt-1">Isi formulir di sebelah kiri dan pratinjau surat akan terupdate secara otomatis di sebelah kanan.</p>
                 </div>
-                <button onclick="window.print()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3 rounded-2xl shadow-lg transition flex items-center gap-2">
+                <button onclick="window.print()" class="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold px-6 py-3.5 rounded-2xl shadow-xl shadow-emerald-500/20 transition flex items-center gap-2">
                     <span>🖨️</span> Cetak / Simpan PDF (1 Halaman)
                 </button>
             </div>
@@ -161,7 +187,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
                 <!-- Form Inputs (Scrollable) -->
                 <div class="no-print lg:col-span-5 bg-white p-6 sm:p-8 rounded-3xl shadow-xl border border-slate-200 space-y-4">
-                    <h3 class="font-extrabold text-lg text-slate-900 border-b pb-3">Formulir Data Surat</h3>
+                    <h3 class="font-extrabold text-lg text-slate-900 border-b pb-3 flex items-center gap-2"><span>📋</span> Formulir Data Surat</h3>
 
                     <div class="space-y-4 max-h-[650px] overflow-y-auto pr-2">
                         <div>
@@ -225,9 +251,9 @@
                     </div>
                 </div>
 
-                <!-- Live Preview Column (Optimized 1 Page Compact) -->
+                <!-- Live Preview Column -->
                 <div class="lg:col-span-7">
-                    <div class="print-area bg-white p-6 sm:p-10 rounded-3xl shadow-2xl border border-slate-300 font-serif-surat text-[13px] leading-relaxed space-y-3 text-slate-900" id="surat-render-area">
+                    <div class="print-area bg-white p-8 sm:p-12 rounded-3xl shadow-2xl border border-slate-300 font-serif-surat text-[13px] leading-relaxed space-y-3 text-slate-900" id="surat-render-area">
                         <div class="text-right"><span id="p-kotaSurat">Pekanbaru</span>, <span id="p-tanggalSurat">12 Desember 2026</span></div>
                         <div>Lampiran : 4 berkas<br>Perihal : Lamaran Pekerjaan</div>
                         <div>Yth. <span id="p-jabatanTujuan">Manajer Personalia</span><br><span id="p-perusahaan">PT Riau Maju Sejahtera</span><br>di <span id="p-kotaPerusahaan">Pekanbaru</span></div>
@@ -265,17 +291,17 @@
         <section id="tab-cv" class="hidden space-y-8">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
-                    <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">✨ Buat CV-ku (Curriculum Vitae)</h2>
+                    <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2"><span>✨</span> Buat CV-ku (Curriculum Vitae)</h2>
                     <p class="text-slate-600 text-sm mt-1">Isi formulir data profesional Anda di bawah ini dan cetak ke PDF.</p>
                 </div>
-                <button onclick="window.print()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3 rounded-2xl shadow-lg transition flex items-center gap-2">
+                <button onclick="window.print()" class="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold px-6 py-3 rounded-2xl shadow-xl shadow-emerald-500/20 transition flex items-center gap-2">
                     <span>🖨️</span> Cetak / Simpan CV PDF
                 </button>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
                 <div class="no-print lg:col-span-5 bg-white p-6 sm:p-8 rounded-3xl shadow-xl border border-slate-200 space-y-6">
-                    <h3 class="font-extrabold text-lg text-slate-900 border-b pb-3">Data Diri & Pengalaman</h3>
+                    <h3 class="font-extrabold text-lg text-slate-900 border-b pb-3 flex items-center gap-2"><span>📋</span> Data Diri & Pengalaman</h3>
                     <div class="space-y-4 max-h-[600px] overflow-y-auto pr-2">
                         <div>
                             <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1">Nama Lengkap & Gelar</label>
@@ -356,7 +382,7 @@
         <section id="tab-materi" class="hidden space-y-8">
             <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                 <div>
-                    <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Materi & Kaidah Surat Lamaran Kerja</h2>
+                    <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2"><span>📖</span> Materi & Kaidah Surat Lamaran Kerja</h2>
                     <p class="text-slate-600 text-sm mt-1">Pelajari 8 struktur penting penulisan surat resmi sesuai PUEBI & EYD.</p>
                 </div>
                 <div class="bg-blue-50 text-blue-700 text-xs font-bold px-4 py-2 rounded-2xl border border-blue-200">
@@ -369,14 +395,14 @@
         <!-- TAB CONTOH -->
         <section id="tab-contoh" class="hidden space-y-8">
             <div>
-                <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Contoh Surat Lamaran Berwarna</h2>
+                <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2"><span>📄</span> Contoh Surat Lamaran Berwarna</h2>
                 <p class="text-slate-600 text-sm mt-1">Setiap bagian surat ditandai dengan warna khusus untuk memudahkan pemahaman struktur.</p>
             </div>
 
             <div class="flex flex-wrap gap-3" id="contoh-chips"></div>
 
             <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-md border border-slate-200">
-                <h4 class="font-extrabold text-xs uppercase tracking-wider text-slate-500 mb-4">Legenda Warna Bagian Surat</h4>
+                <h4 class="font-extrabold text-xs uppercase tracking-wider text-slate-500 mb-4 flex items-center gap-2"><span>🎨</span> Legenda Warna Bagian Surat</h4>
                 <div class="flex flex-wrap gap-3" id="legenda-list"></div>
             </div>
 
@@ -402,7 +428,6 @@
 
     <!-- JavaScript Application Logic -->
     <script>
-        // Real-time Surat Update
         function updateSurat() {
             const fields = [
                 'kotaSurat', 'tanggalSurat', 'jabatanTujuan', 'perusahaan', 'kotaPerusahaan',
@@ -420,40 +445,28 @@
             });
         }
 
-        // CV Live Update (Null-safe)
         function updateCV() {
             const getVal = (id) => { const el = document.getElementById(id); return el ? el.value : ''; };
             const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
 
-            const nama = getVal('cv-nama');
-            const headline = getVal('cv-headline');
-            const telp = getVal('cv-telp');
-            const email = getVal('cv-email');
-            const alamat = getVal('cv-alamat');
-            const ringkasan = getVal('cv-ringkasan');
-            const pendidikan = getVal('cv-pendidikan');
-            const pengalaman = getVal('cv-pengalaman');
-            const keahlianStr = getVal('cv-keahlian');
-
-            setTxt('prev-nama', nama);
-            setTxt('prev-headline', headline);
-            setTxt('prev-telp', '📞 ' + telp);
-            setTxt('prev-email', '✉️ ' + email);
-            setTxt('prev-alamat', '📍 ' + alamat);
-            setTxt('prev-ringkasan', ringkasan);
-            setTxt('prev-pengalaman', pengalaman);
-            setTxt('prev-pendidikan', pendidikan);
+            setTxt('prev-nama', getVal('cv-nama'));
+            setTxt('prev-headline', getVal('cv-headline'));
+            setTxt('prev-telp', '📞 ' + getVal('cv-telp'));
+            setTxt('prev-email', '✉️ ' + getVal('cv-email'));
+            setTxt('prev-alamat', '📍 ' + getVal('cv-alamat'));
+            setTxt('prev-ringkasan', getVal('cv-ringkasan'));
+            setTxt('prev-pengalaman', getVal('cv-pengalaman'));
+            setTxt('prev-pendidikan', getVal('cv-pendidikan'));
 
             const keahlianContainer = document.getElementById('prev-keahlian');
             if (keahlianContainer) {
-                const keahlianArr = keahlianStr.split(',').map(s => s.trim()).filter(s => s.length > 0);
+                const keahlianArr = getVal('cv-keahlian').split(',').map(s => s.trim()).filter(s => s.length > 0);
                 keahlianContainer.innerHTML = keahlianArr.map(k => `
                     <span class="bg-slate-100 text-slate-800 text-[11px] font-bold px-2.5 py-1 rounded-lg border border-slate-200">${k}</span>
                 `).join('');
             }
         }
 
-        // Materi Data & Renderer
         const daftarMateri = [
             { judul: "Tempat dan Tanggal", fungsi: "Menunjukkan tempat dan waktu surat dibuat. Letaknya di sebelah kanan atas surat.", kaidah: ["Nama kota diikuti tanda koma, lalu tanggal.", "Nama kota dan nama bulan diawali huruf kapital. Bulan ditulis lengkap tanpa disingkat.", "Tidak diakhiri tanda titik."], contoh: "Pekanbaru, 12 Desember 2026" },
             { judul: "Lampiran", fungsi: "Menyatakan jumlah berkas atau lampiran yang disertakan bersama surat.", kaidah: ["Kata Lampiran diawali huruf kapital dan diikuti tanda titik dua.", "Jumlah ditulis dengan angka, diikuti kata satuan seperti berkas, lembar, atau eksemplar.", "Tidak diakhiri tanda titik."], contoh: "Lampiran : 5 berkas" },
@@ -500,7 +513,6 @@
             }
         ];
 
-        // Safe Navigation (Null-safe)
         function pindahTab(tab) {
             ['beranda', 'materi', 'buat', 'cv', 'contoh', 'kuis'].forEach(t => {
                 const el = document.getElementById(`tab-${t}`);
@@ -526,7 +538,6 @@
             if (tab === 'kuis') renderKuis();
         }
 
-        // Materi Renderer
         function renderMateri() {
             const container = document.getElementById('materi-list');
             if (!container) return;
@@ -565,7 +576,6 @@
             arrow.style.transform = body.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
         }
 
-        // Contoh Surat Renderer (Null-safe)
         function renderContoh(index) {
             const c = contohData[index];
             if (!c) return;
@@ -636,7 +646,6 @@
             }
         }
 
-        // Kuis Logic & Renderer (10 Soal, Null-safe)
         let kuisNo = 0;
         let kuisSkor = 0;
         let kuisPilih = -1;
@@ -729,7 +738,6 @@
             renderKuis();
         }
 
-        // Initialize default tab safely on load
         window.addEventListener('DOMContentLoaded', () => {
             pindahTab('beranda');
         });
